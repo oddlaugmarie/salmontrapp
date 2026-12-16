@@ -28,11 +28,11 @@ sup{line-height:0;font-size:12px}
 .scene{background:var(--sky)}.scene .w{position:relative;padding-top:24px}
 .scene .big{max-width:11em}
 .sub{margin-top:10px;max-width:24em}
-#s{display:block;width:100%;height:auto;overflow:hidden}
+#s{display:block;width:90%;margin-inline:auto;height:auto;overflow:hidden}
 #s text{font-family:inherit;font-weight:700}
 .st rect{fill:var(--step);transition:fill .4s}.st text{fill:var(--lab);transition:fill .4s}
 .st.on rect{fill:var(--hot)}.st.on text{fill:#fff}
-@media(min-width:900px){.head{position:absolute;top:32px;max-width:500px}#s{max-height:calc(100vh - 370px);min-height:380px}}
+@media(min-width:900px){.head{position:absolute;top:32px;max-width:500px}#s{margin-right:0;max-height:calc((100vh - 370px)*.9);min-height:342px}}
 @media(max-width:600px){.nm{display:none}}
 </style>
 <section class="scene"><div class="w">
