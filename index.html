@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Salmons femtrinnstrapp</title>
+<meta name="claude:search" content="Norsk animasjon av Gilly Salmons femtrinnsmodell (five-stage model) for læring på nett. En trapp bygges trinn for trinn mens en deltaker klatrer sammen med medstudenter og underviser. Kan spilles av, pauses og styres per trinn. Gul og plommefarget illustrasjon.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#ffc93c,#2a1240);--ink:light-dark(#2a1240,#fff3d1);--step:light-dark(#4a1d63,#ffc93c);--lab:light-dark(#fff3d1,#2a1240);--panel:light-dark(#fff,#1b0a2b);--hot:#cf3620;--mod:light-dark(#2a1240,#fff);--modx:light-dark(#fff,#2a1240);--line:light-dark(#2a124033,#fff3d144)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--panel);color:var(--ink);font:500 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.scene{background:var(--sky)}.scene .w{position:relative;padding-top:24px}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:11em;text-wrap:balance}
+.sub{margin-top:10px;max-width:24em}
+#s{display:block;width:100%;height:auto;overflow:hidden}
+#s text{font-family:inherit;font-weight:700}
+.st rect{fill:var(--step);transition:fill .4s}.st text{fill:var(--lab);transition:fill .4s}
+.st.on rect{fill:var(--hot)}.st.on text{fill:#fff}
+@media(min-width:900px){.head{position:absolute;top:32px;max-width:500px}#s{max-height:calc(100vh - 370px);min-height:380px}}
+@media(max-width:600px){.nm{display:none}}
+</style>
+<section class="scene"><div class="w">
+<div class="head"><h1>Trappen til læring på nett</h1><p class="sub">Gilly Salmons femtrinnsmodell (2013): hvert trinn bygger på det forrige.</p></div>
+<svg id="s" viewBox="0 0 1000 600" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="En deltaker klatrer opp en trapp med fem trinn, sammen med medstudenter og en underviser"></svg>
+</div></section>
+<style>
+.ctl{display:flex;gap:8px;align-items:center;padding-block:16px}
+button{font:inherit;font-weight:700;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;border-radius:6px}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#play{background:var(--hot);color:#fff;padding:0 18px;width:118px;flex:none}
+#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
+#nav button{position:relative;overflow:hidden;border:2px solid var(--ink)}
+#nav i{position:absolute;inset:0;background:var(--ink);transform-origin:0 0;transform:scaleX(0)}
+#nav span{position:relative}
+#nav button.done span{color:var(--panel)}
+.info{padding-bottom:36px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.01em}
+.lead{font-size:19px;margin:6px 0 22px;max-width:44em}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 210px;gap:28px}
+h3{font-size:17px;margin-bottom:4px}
+.bars{display:flex;gap:6px;align-items:end;height:84px;border-bottom:2px solid var(--ink)}
+.bars b{flex:1;background:var(--line);transition:background .4s}.bars b.on{background:var(--hot)}
+.g small,.src{font-size:14px}
+.src{border-top:1px solid var(--line);padding-block:16px 32px}.src p{max-width:70em}
+@media(max-width:850px){.g{grid-template-columns:1fr 1fr;gap:20px}}
+@media(max-width:520px){.g{grid-template-columns:1fr}.ctl{flex-wrap:wrap}#nav{flex-basis:100%}}
+@media(min-width:521px){.info{min-height:300px}}
+</style>
+<main class="w">
+<div class="ctl"><button id="play">Pause</button><div id="nav" role="group" aria-label="Velg trinn"></div></div>
+<section class="info"><h2 id="t"></h2><p class="lead" id="l"></p>
+<div class="g"><div><h3>Deltakeren</h3><p id="d"></p></div><div><h3>Underviseren</h3><p id="m"></p></div><div><h3>Teknisk støtte</h3><p id="k"></p></div>
+<div><h3>Mengden av interaktivitet</h3><div class="bars" id="b"></div><small>Omtrentlig nivå per trinn</small></div></div></section>
+<footer class="src"><p>Fritt illustrert og gjengitt med egne ord etter Salmon, G. (2013). <i>E-tivities: The key to active online learning</i> (2. utg.). Routledge. Norske begreper følger figuren «Femstegsmodellen etter Gilly Salmon».</p></footer>
+</main>
+<script>{
+const S=[
+["Tilgang og motivasjon",["Tilgang og","motivasjon"],"Alle må komme seg inn, og ha en grunn til å komme tilbake.","Logger på, finner fram og bestemmer seg for å bruke tid på kurset.","Imøtekommende og oppmuntrende.","Digitalt læringsmiljø, f.eks. LMS.",25],
+["Nettbasert sosialisering",["Nettbasert","sosialisering"],"Deltakerne blir kjent og finner sin plass i gruppen.","Viser hvem de er, hilser på andre og begynner å høre til.","Brobygging mellom ulike kulturelle og sosiale læringsforutsetninger.","Nettbasert to- og flerveiskommunikasjon.",50],
+["Samhandling",["Samhandling"],"Gruppen deler fagstoff og hjelper hverandre med å nå egne mål.","Finner, velger ut og deler informasjon med de andre.","Undervisning, veiledning og støtte i bruken av læringsmateriell.","Søk og tilpasning av digitale ressurser og verktøy.",75],
+["Kunnskapsbygging",["Kunnskaps-","bygging"],"Samtalen blir til samarbeid, og ny forståelse bygges i fellesskap.","Diskuterer, prøver ut standpunkter og bygger videre på andres innlegg.","Tilrettelegging for individuelle og felles læringsprosesser.","Nettbasert samarbeid.",100],
+["Vekst",["Vekst"],"Deltakerne tar over ansvaret for egen læring.","Reflekterer over egen læring og tar kunnskapen i bruk i nye sammenhenger.","Veiledning.","Utvidet læringsmiljø.",70]];
+const $=i=>document.getElementById(i),s=$('s'),D=12,N=5,END=D*N,X=i=>50+i*180,Y=i=>520-i*80;
+const man=(id,f,x='')=>`<g id="${id}"><path d="M-17 0V-26a17 17 0 0 1 34 0V0Z" fill="${f}"/><circle cy="-56" r="13" fill="${f}"/>${x}</g>`;
+const P=[
+`<rect x="-44" y="-32" width="88" height="56" rx="5" fill="var(--ink)"/><rect x="-37" y="-25" width="74" height="42" fill="var(--sky)"/><path d="M-58 24H58L50 33H-50Z" fill="var(--ink)"/><path id="chk" d="M-16 -4L-4 8L18 -15" fill="none" stroke="var(--hot)" stroke-width="8" stroke-dasharray="50"/>`,
+[[-40,2,'Hei!'],[12,-16,'Hallo!'],[50,16,'Hei!']].map((b,i)=>`<g class="bub"><g transform="translate(${b[0]} ${b[1]})"><path d="M-30 -15H30V13H4L-6 24V13H-30Z" fill="${['#0b7d78','#fff','#cf3620'][i]}"/><text y="5" text-anchor="middle" font-size="16" fill="${i==1?'#2a1240':'#fff'}">${b[2]}</text></g></g>`).join(''),
+[0,1,2,3].map(i=>`<g class="doc"><rect x="-13" y="-17" width="26" height="34" fill="#fff" stroke="#2a1240" stroke-width="2"/><path d="M-7 -8H7M-7 0H7M-7 8H2" stroke="${i%2?'#cf3620':'#0b7d78'}" stroke-width="3"/></g>`).join(''),
+[[-33,18],[0,18],[33,18],[-16.5,-6],[16.5,-6],[0,-30]].map((p,i)=>`<g class="blk" data-x="${p[0]}" data-y="${p[1]}"><rect x="-15" y="-11" width="30" height="22" fill="${['#0b7d78','#fff','#cf3620','#fff','#cf3620','#0b7d78'][i]}" stroke="#2a1240" stroke-width="2"/></g>`).join(''),
+`<g id="ray" stroke="var(--hot)" stroke-width="6">${[...Array(8)].map((_,i)=>`<path d="M0 -40V-54" transform="rotate(${i*45-157.5+180})"/>`).join('')}</g><circle r="26" fill="#fff" stroke="#2a1240" stroke-width="4"/><path d="M-11 22H11V38H-11Z" fill="#2a1240"/><path d="M-9 2L0 -8L9 2M0 -8V22" fill="none" stroke="#cf3620" stroke-width="4"/>`];
+s.innerHTML=S.map((q,i)=>`<g class="st"><rect x="${X(i)}" y="${Y(i)}" width="${i<4?181:180}" height="${600-Y(i)}"/><text x="${X(i)+14}" y="${Y(i)+54}" font-size="48">${i+1}</text><g class="nm" font-size="18">${q[1].map((w,j)=>`<text x="${X(i)+50}" y="${Y(i)+(q[1].length>1?33:43)+j*22}">${w}</text>`).join('')}</g></g>`).join('')
++P.map(p=>`<g class="pr">${p}</g>`).join('')
++man('A','#0b7d78')+man('B','#fff','<path d="M-17 0V-26a17 17 0 0 1 34 0V0Z" fill="none" stroke="#2a1240" stroke-width="2"/><circle cy="-56" r="13" fill="none" stroke="#2a1240" stroke-width="2"/>')
++man('M','var(--mod)','<path d="M-15 -56a15 15 0 0 1 30 0" fill="none" stroke="#cf3620" stroke-width="4"/><path d="M15 -58V-48L5 -45" fill="none" stroke="#cf3620" stroke-width="4"/><text y="-13" text-anchor="middle" font-size="19" fill="var(--modx)">U</text>')
++man('L','#cf3620','<circle cy="-56" r="13" fill="none" stroke="#fff" stroke-width="3"/><path d="M-17 0V-26a17 17 0 0 1 34 0V0Z" fill="none" stroke="#fff" stroke-width="3"/>');
+$('nav').innerHTML=S.map((q,i)=>`<button aria-label="Trinn ${i+1}: ${q[0]}"><i></i><span>${i+1}</span></button>`).join('');
+$('b').innerHTML=S.map(q=>`<b style="height:${q[6]}%"></b>`).join('');
+const A=c=>[...document.querySelectorAll(c)],st=A('.st'),pr=A('.pr'),bub=A('.bub'),doc=A('.doc'),blk=A('.blk'),nav=A('#nav button'),bars=A('#b b');
+const cl=(v)=>Math.max(0,Math.min(1,v)),ez=v=>1-(1-cl(v))**3,pop=v=>{v=cl(v);return v==0?0:1+2.7*(v-1)**3+1.7*(v-1)**2};
+const tr=(e,x,y,k=1)=>e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${Math.max(0,k).toFixed(3)})`);
+// plass på hvert trinn: [x-forskyvning]
+const O={L:[60,68,68,68,45],A:[0,112,112,112,90],B:[0,154,154,154,135],M:[130,24,24,24,24]};
+function person(id,k,u,lag,t){
+  let e=$(id),c=k,f=0;
+  if(id=='M'&&k==4){c=3;f=1}
+  if((id=='A'||id=='B')&&k==0){tr(e,-60,600,0);return}
+  let x=X(c)+O[id][c],y=Y(c),v=f?1:cl((u-.9-lag)/.9),px,py;
+  if(c==0||((id=='A'||id=='B')&&c==1)){px=c?X(0)+O[id][1]-40:-40;py=c?Y(0):600}else{px=X(c-1)+O[id][c-1];py=Y(c-1)}
+  const w=v*v*(3-2*v),hop=Math.sin(Math.PI*v)*70;
+  const bob=v==1?Math.abs(Math.sin(t*2.2+lag*5))*4:0;
+  const sc=(id=='A'||id=='B')&&c==1?cl(v*3):1;
+  tr(e,px+(x-px)*w,py+(y-py)*w-hop-bob,sc);
+}
+let cur=-1;
+function draw(t){
+  const k=Math.min(N-1,Math.floor(t/D)),u=t-k*D;
+  st.forEach((g,i)=>{const r=i<k?1:i>k?0:ez(u/1);g.setAttribute('transform',`translate(0 ${(1-r)*(610-Y(i))})`);g.classList.toggle('on',i==k)});
+  person('M',k,u,0,t);person('L',k,u,.25,t);person('A',k,u,.5,t);person('B',k,u,.75,t);
+  pr.forEach((g,i)=>{
+    const on=i<k?1:i>k?0:pop((u-2.5)/.6),drop=i<k&&i!=3?ez((i==k-1?u-1.6:9)/.8):0;
+    tr(g,X(i)+90,Y(i)-(i==4?130:125)+drop*(i==0?92:i==2?88:i==1?95:0),on)});
+  const p=i=>i<k?99:i>k?0:u-2.5;
+  $('chk').setAttribute('stroke-dashoffset',50*(1-ez((p(0)-.8)/.8)));
+  bub.forEach((g,i)=>tr(g,0,0,pop((p(1)-i*.7)/.5)));
+  doc.forEach((g,i)=>{const a=(k==2?t*1.1:0)+i*Math.PI/2;k>2?tr(g,(i-1.5)*32,0):tr(g,Math.cos(a)*54,Math.sin(a)*18)});
+  blk.forEach((g,i)=>{const v=ez((p(3)-i*.65)/.7);tr(g,+g.dataset.x+(i%2?60:-60)*(1-v),+g.dataset.y-60*(1-v),v)});
+  $('ray').setAttribute('transform',`rotate(${t*12%360})`);
+  nav.forEach((b,i)=>{const f=cl((t-i*D)/D);b.firstChild.style.transform=`scaleX(${f})`;b.classList.toggle('done',f>.5)});
+  if(k!=cur){cur=k;const q=S[k];$('t').textContent=`${k+1}. ${q[0]}`;$('l').textContent=q[2];$('d').textContent=q[3];$('m').textContent=q[4];$('k').textContent=q[5];
+    bars.forEach((b,i)=>b.classList.toggle('on',i<=k));nav.forEach((b,i)=>i==k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let t=calm?D-.01:0,run=!calm,last=0;
+const lbl=()=>$('play').textContent=run?'Pause':t>=END?'Spill igjen':'Spill av';
+function frame(n){if(!run)return;t=Math.min(END,t+Math.max(0,Math.min(.1,(n-last)/1000)));last=n;draw(t);if(t>=END){run=false;lbl()}else requestAnimationFrame(frame)}
+function go(){last=performance.now();requestAnimationFrame(frame)}
+function seek(k){t=calm?(k+1)*D-.01:k*D;if(calm)draw(t);else{const r=run;run=true;if(!r)go()}lbl()}
+$('play').onclick=()=>{if(t>=END)t=0;run=!run;lbl();if(run)go()};
+nav.forEach((b,i)=>b.onclick=()=>seek(i));
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();seek(Math.max(0,Math.min(4,cur+d)))}});
+draw(t);lbl();if(run)go();
+window.__at=v=>{run=false;t=v;draw(v);lbl()};
+}</script></body></html>
