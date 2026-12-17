@@ -2,12 +2,12 @@
 <html lang="no"><head><meta charset="utf-8"><title>Salmons femtrinnstrapp</title>
 <meta name="claude:search" content="Innledning om godt læringsmiljø for studenter, fulgt av en norsk animasjon av Gilly Salmons femtrinnsmodell (five-stage model) for læring på nett. En trapp bygges trinn for trinn mens en deltaker klatrer sammen med medstudenter og underviser. Kan spilles av, pauses og styres per trinn. Gul og plommefarget illustrasjon.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--sky:light-dark(#ffc93c,#2a1240);--ink:light-dark(#2a1240,#fff3d1);--step:light-dark(#4a1d63,#ffc93c);--lab:light-dark(#fff3d1,#2a1240);--panel:light-dark(#fff,#1b0a2b);--hot:#cf3620;--mod:light-dark(#2a1240,#fff);--modx:light-dark(#fff,#2a1240);--line:light-dark(#2a124033,#fff3d144)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--panel);color:var(--ink);font:500 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--panel);color:var(--ink);font:400 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -29,7 +29,7 @@ sup{line-height:0;font-size:12px}
 .scene .big{max-width:11em}
 .sub{margin-top:10px;max-width:24em}
 #s{display:block;width:90%;margin-inline:auto;height:auto;overflow:hidden}
-#s text{font-family:inherit;font-weight:700}
+#s text{font-family:inherit;font-weight:400}
 .st rect{fill:var(--step);transition:fill .4s}.st text{fill:var(--lab);transition:fill .4s}
 .st.on rect{fill:var(--hot)}.st.on text{fill:#fff}
 @media(min-width:900px){.head{position:absolute;top:32px;max-width:500px}#s{margin-right:0;max-height:calc((100vh - 370px)*.9);min-height:342px}}
@@ -41,7 +41,7 @@ sup{line-height:0;font-size:12px}
 </div></section>
 <style>
 .ctl{display:flex;gap:8px;align-items:center;padding-block:16px}
-button{font:inherit;font-weight:700;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;border-radius:6px}
 button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 #play{background:var(--hot);color:#fff;padding:0 18px;width:118px;flex:none}
 #nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
@@ -67,7 +67,7 @@ h4{font-size:17px;margin:0 0 4px}
 <section class="info"><h3 id="t"></h3><p class="lead" id="l"></p>
 <div class="g"><div><h4>Deltakeren</h4><p id="d"></p></div><div><h4>Underviseren</h4><p id="m"></p></div><div><h4>Teknisk støtte</h4><p id="k"></p></div>
 <div><h4>Mengden av interaktivitet</h4><div class="bars" id="b"></div><small>Omtrentlig nivå per trinn</small></div></div></section>
-<footer class="src"><p>Fritt illustrert og gjengitt med egne ord etter Salmon, G. (2013). <i>E-tivities: The key to active online learning</i> (2. utg.). Routledge. Norske begreper følger figuren «Femstegsmodellen etter Gilly Salmon» brukt i Fleksibel utdanning Norge sin veileder.</p>
+<footer class="src"><p>Fritt illustrert og gjengitt med egne ord etter Salmon, G. (2013). <i>E-tivities: The key to active online learning</i> (2. utg.). Routledge. Norske begreper følger figuren «Femstegsmodellen etter Gilly Salmon», brukt i Fleksibel utdanning Norge sin veileder. Animasjonen er laget ved hjelp av KI.</p>
 <p style="margin-top:10px">1. Universitets- og høyskoleloven § 10-1.<br>2. Dulfer, N., Gowing, A. og Mitchell, J. (2024). Building belonging in online classrooms: relationships at the core. <i>Teaching in Higher Education</i>. doi.org/10.1080/13562517.2024.2349993<br>3. Gilani, D., McArthur, D. J. og Thomas, L. (2024). The promise and limitations of student belonging as a predictor of retention. <i>Trends in Higher Education</i>, 3, 993–1016.</p></footer>
 </main>
 <script>{
