@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="no"><head><meta charset="utf-8"><title>Salmons femtrinnstrapp</title>
-<meta name="claude:search" content="Innledning om godt læringsmiljø for studenter, fulgt av en norsk animasjon av Gilly Salmons femtrinnsmodell (five-stage model) for læring på nett. En trapp bygges trinn for trinn mens en deltaker klatrer sammen med medstudenter og underviser. Kan spilles av, pauses og styres per trinn. Gul og plommefarget illustrasjon.">
+<meta name="claude:search" content="Innledning om godt læringsmiljø for studenter, fulgt av en norsk animasjon av Gilly Salmons femtrinnsmodell (five-stage model) for læring på nett. En trapp bygges trinn for trinn mens en deltaker klatrer sammen med medstudenter og underviser. Kan spilles av, pauses og styres per trinn. Hvit bakgrunn med trapp i to blåtoner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#ffc93c,#2a1240);--ink:light-dark(#2a1240,#fff3d1);--step:light-dark(#4a1d63,#ffc93c);--lab:light-dark(#fff3d1,#2a1240);--panel:light-dark(#fff,#1b0a2b);--hot:#cf3620;--mod:light-dark(#2a1240,#fff);--modx:light-dark(#fff,#2a1240);--line:light-dark(#2a124033,#fff3d144)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--sky:#fff;--ink:#1b1b19;--step:#00618c;--lab:#fff;--panel:#fff;--hot:#009fe5;--mod:#1b1b19;--modx:#fff;--line:#65798455}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--panel);color:var(--ink);font:400 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
@@ -14,7 +13,7 @@ h1,h2,h3,p{margin:0}.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3v
 <style>
 .intro{background:#fff;color:#000;font-size:12pt;padding-block:clamp(32px,5vw,56px)}
 h1,.big{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-.intro h1{color:#2a1240;max-width:15em;margin-bottom:24px}
+.intro h1{color:#1b1b19;max-width:15em;margin-bottom:24px}
 sup{line-height:0;font-size:12px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px}
 @media(max-width:850px){.cols{grid-template-columns:1fr}.cols p{max-width:38em}}
@@ -25,13 +24,13 @@ sup{line-height:0;font-size:12px}
 <p>På nett oppstår ikke fellesskapet like lett av seg selv. Underviseren må derfor planlegge for det. Gilly Salmons modell viser en mulig rekkefølge: Studentene trenger først tilgang, motivasjon og trygghet i gruppen. Deretter kan de samhandle, bygge kunnskap sammen og ta mer ansvar for egen læring.</p>
 </div></div></section>
 <style>
-.scene{background:var(--sky)}.scene .w{position:relative;padding-top:24px}
+.scene{background:var(--sky)}.scene .w::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:24px}.scene .w{position:relative}
 .scene .big{max-width:11em}
 .sub{margin-top:10px;max-width:24em}
 #s{display:block;width:90%;margin-inline:auto;height:auto;overflow:hidden}
 #s text{font-family:inherit;font-weight:400}
 .st rect{fill:var(--step);transition:fill .4s}.st text{fill:var(--lab);transition:fill .4s}
-.st.on rect{fill:var(--hot)}.st.on text{fill:#fff}
+.st.on rect{fill:var(--hot)}.st.on text{fill:var(--ink)}
 @media(min-width:900px){.head{position:absolute;top:32px;max-width:500px}#s{margin-right:0;max-height:calc((100vh - 370px)*.9);min-height:342px}}
 @media(max-width:600px){.nm{display:none}}
 </style>
@@ -42,8 +41,8 @@ sup{line-height:0;font-size:12px}
 <style>
 .ctl{display:flex;gap:8px;align-items:center;padding-block:16px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;border-radius:6px}
-button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-#play{background:var(--hot);color:#fff;padding:0 18px;width:118px;flex:none}
+button:focus-visible{outline:3px solid var(--step);outline-offset:2px}
+#play{background:var(--step);color:#fff;padding:0 18px;width:118px;flex:none}
 #nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
 #nav button{position:relative;overflow:hidden;border:2px solid var(--ink)}
 #nav i{position:absolute;inset:0;background:var(--ink);transform-origin:0 0;transform:scaleX(0)}
@@ -55,7 +54,7 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 210px;gap:28px}
 h4{font-size:17px;margin:0 0 4px}
 .bars{display:flex;gap:6px;align-items:end;height:84px;border-bottom:2px solid var(--ink)}
-.bars b{flex:1;background:var(--line);transition:background .4s}.bars b.on{background:var(--hot)}
+.bars b{flex:1;background:var(--line);transition:background .4s}.bars b.on{background:var(--step)}
 .g small,.src{font-size:14px}
 .src{border-top:1px solid var(--line);padding-block:16px 32px}.src p{max-width:70em}
 @media(max-width:850px){.g{grid-template-columns:1fr 1fr;gap:20px}}
@@ -80,16 +79,16 @@ const S=[
 const $=i=>document.getElementById(i),s=$('s'),D=12,N=5,END=D*N,X=i=>50+i*180,Y=i=>520-i*80;
 const man=(id,f,x='')=>`<g id="${id}"><path d="M-17 0V-26a17 17 0 0 1 34 0V0Z" fill="${f}"/><circle cy="-56" r="13" fill="${f}"/>${x}</g>`;
 const P=[
-`<rect x="-44" y="-32" width="88" height="56" rx="5" fill="var(--ink)"/><rect x="-37" y="-25" width="74" height="42" fill="var(--sky)"/><path d="M-58 24H58L50 33H-50Z" fill="var(--ink)"/><path id="chk" d="M-16 -4L-4 8L18 -15" fill="none" stroke="var(--hot)" stroke-width="8" stroke-dasharray="50"/>`,
-[[-40,2,'Hei!'],[12,-16,'Hallo!'],[50,16,'Hei!']].map((b,i)=>`<g class="bub"><g transform="translate(${b[0]} ${b[1]})"><path d="M-30 -15H30V13H4L-6 24V13H-30Z" fill="${['#0b7d78','#fff','#cf3620'][i]}"/><text y="5" text-anchor="middle" font-size="16" fill="${i==1?'#2a1240':'#fff'}">${b[2]}</text></g></g>`).join(''),
-[0,1,2,3].map(i=>`<g class="doc"><rect x="-13" y="-17" width="26" height="34" fill="#fff" stroke="#2a1240" stroke-width="2"/><path d="M-7 -8H7M-7 0H7M-7 8H2" stroke="${i%2?'#cf3620':'#0b7d78'}" stroke-width="3"/></g>`).join(''),
-[[-33,18],[0,18],[33,18],[-16.5,-6],[16.5,-6],[0,-30]].map((p,i)=>`<g class="blk" data-x="${p[0]}" data-y="${p[1]}"><rect x="-15" y="-11" width="30" height="22" fill="${['#0b7d78','#fff','#cf3620','#fff','#cf3620','#0b7d78'][i]}" stroke="#2a1240" stroke-width="2"/></g>`).join(''),
-`<g id="ray" stroke="var(--hot)" stroke-width="6">${[...Array(8)].map((_,i)=>`<path d="M0 -40V-54" transform="rotate(${i*45-157.5+180})"/>`).join('')}</g><circle r="26" fill="#fff" stroke="#2a1240" stroke-width="4"/><path d="M-11 22H11V38H-11Z" fill="#2a1240"/><path d="M-9 2L0 -8L9 2M0 -8V22" fill="none" stroke="#cf3620" stroke-width="4"/>`];
+`<rect x="-44" y="-32" width="88" height="56" rx="5" fill="var(--ink)"/><rect x="-37" y="-25" width="74" height="42" fill="var(--sky)"/><path d="M-58 24H58L50 33H-50Z" fill="var(--ink)"/><path id="chk" d="M-16 -4L-4 8L18 -15" fill="none" stroke="#e2007d" stroke-width="8" stroke-dasharray="50"/>`,
+[[-40,2,'Hei!'],[12,-16,'Hallo!'],[50,16,'Hei!']].map((b,i)=>`<g class="bub"><g transform="translate(${b[0]} ${b[1]})"><path d="M-30 -15H30V13H4L-6 24V13H-30Z" fill="${['#00618c','#e1de21','#009fe5'][i]}"/><text y="5" text-anchor="middle" font-size="16" fill="${i?'#1b1b19':'#fff'}">${b[2]}</text></g></g>`).join(''),
+[0,1,2,3].map(i=>`<g class="doc"><rect x="-13" y="-17" width="26" height="34" fill="#fff" stroke="#1b1b19" stroke-width="2"/><path d="M-7 -8H7M-7 0H7M-7 8H2" stroke="${i%2?'#e2007d':'#009fe5'}" stroke-width="3"/></g>`).join(''),
+[[-33,18],[0,18],[33,18],[-16.5,-6],[16.5,-6],[0,-30]].map((p,i)=>`<g class="blk" data-x="${p[0]}" data-y="${p[1]}"><rect x="-15" y="-11" width="30" height="22" fill="${['#009fe5','#e1de21','#e2007d','#00618c','#009fe5','#e1de21'][i]}" stroke="#1b1b19" stroke-width="2"/></g>`).join(''),
+`<g id="ray" stroke="var(--hot)" stroke-width="6">${[...Array(8)].map((_,i)=>`<path d="M0 -40V-54" transform="rotate(${i*45-157.5+180})"/>`).join('')}</g><circle r="26" fill="#e1de21" stroke="#1b1b19" stroke-width="4"/><path d="M-11 22H11V38H-11Z" fill="#1b1b19"/><path d="M-9 2L0 -8L9 2M0 -8V22" fill="none" stroke="#e2007d" stroke-width="4"/>`];
 s.innerHTML=S.map((q,i)=>`<g class="st"><rect x="${X(i)}" y="${Y(i)}" width="${i<4?181:180}" height="${600-Y(i)}"/><text x="${X(i)+14}" y="${Y(i)+54}" font-size="48">${i+1}</text><g class="nm" font-size="18">${q[1].map((w,j)=>`<text x="${X(i)+50}" y="${Y(i)+(q[1].length>1?33:43)+j*22}">${w}</text>`).join('')}</g></g>`).join('')
 +P.map(p=>`<g class="pr">${p}</g>`).join('')
-+man('A','#0b7d78')+man('B','#fff','<path d="M-17 0V-26a17 17 0 0 1 34 0V0Z" fill="none" stroke="#2a1240" stroke-width="2"/><circle cy="-56" r="13" fill="none" stroke="#2a1240" stroke-width="2"/>')
-+man('M','var(--mod)','<path d="M-15 -56a15 15 0 0 1 30 0" fill="none" stroke="#cf3620" stroke-width="4"/><path d="M15 -58V-48L5 -45" fill="none" stroke="#cf3620" stroke-width="4"/><text y="-13" text-anchor="middle" font-size="19" fill="var(--modx)">U</text>')
-+man('L','#cf3620','<circle cy="-56" r="13" fill="none" stroke="#fff" stroke-width="3"/><path d="M-17 0V-26a17 17 0 0 1 34 0V0Z" fill="none" stroke="#fff" stroke-width="3"/>');
++man('A','#00618c')+man('B','#e1de21','<path d="M-17 0V-26a17 17 0 0 1 34 0V0Z" fill="none" stroke="#1b1b19" stroke-width="2"/><circle cy="-56" r="13" fill="none" stroke="#1b1b19" stroke-width="2"/>')
++man('M','var(--mod)','<path d="M-15 -56a15 15 0 0 1 30 0" fill="none" stroke="#e2007d" stroke-width="4"/><path d="M15 -58V-48L5 -45" fill="none" stroke="#e2007d" stroke-width="4"/><text y="-13" text-anchor="middle" font-size="19" fill="var(--modx)">U</text>')
++man('L','#e2007d','<circle cy="-56" r="13" fill="none" stroke="#fff" stroke-width="3"/><path d="M-17 0V-26a17 17 0 0 1 34 0V0Z" fill="none" stroke="#fff" stroke-width="3"/>');
 $('nav').innerHTML=S.map((q,i)=>`<button aria-label="Trinn ${i+1}: ${q[0]}"><i></i><span>${i+1}</span></button>`).join('');
 $('b').innerHTML=S.map(q=>`<b style="height:${q[6]}%"></b>`).join('');
 const A=c=>[...document.querySelectorAll(c)],st=A('.st'),pr=A('.pr'),bub=A('.bub'),doc=A('.doc'),blk=A('.blk'),nav=A('#nav button'),bars=A('#b b');
